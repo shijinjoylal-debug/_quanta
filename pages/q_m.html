@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quantum Mechanics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-soft: #f7f9fc;
+            --ink-main: #111827;
+            --ink-body: #2c3545;
+            --ink-muted: #5a6578;
+            --cherenkov: #2563eb;
+            --amber: #b45309;
+            --ember: #9a3412;
+            --panel-bg: transparent;
+            --panel-border: transparent;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg-white);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: var(--bg-white);
+            color: var(--ink-main);
+            font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.entry-locked {
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Fixed full-viewport quantum & historical collage background */
+        .bg-artwork {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-color: var(--bg-white);
+            background-image: url('../assets/images/q_m_bgimage_wide.jpeg');
+            background-position: center center;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            pointer-events: none;
+        }
+
+        @media (max-aspect-ratio: 11/10) {
+            .bg-artwork {
+                background-image: url('../assets/images/q_m_bgimage.jpeg');
+                background-size: 100% 100%;
+            }
+        }
+
+        /* Background ambient particles & Big Bang radiation canvas */
+        #ambient-cosmos,
+        #bigbang-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #ambient-cosmos {
+            z-index: 1;
+        }
+
+        #bigbang-canvas {
+            z-index: 100002;
+        }
+
+        /* =========================================================
+               1. ENTRY SINGULARITY CARD OVERLAY
+               ========================================================= */
+        .entry-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            perspective: 1100px;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.48) 76%);
+            transition: opacity 0.75s ease-in;
+        }
+
+        .entry-stage.is-dismissed {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .entry-stage.is-gone {
+            display: none;
+        }
+
+        /* Subtle warm corona behind the little card */
+        .singularity-halo {
+            position: absolute;
+            width: min(76vw, 420px);
+            height: min(76vw, 420px);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.12) 0%, rgba(37, 99, 235, 0.08) 45%, transparent 72%);
+            filter: blur(22px);
+            animation: haloPulse 4.4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .singularity-ring {
+            position: absolute;
+            width: min(74vw, 385px);
+            height: min(74vw, 385px);
+            border-radius: 50%;
+            border: 1px dashed rgba(15, 23, 42, 0.14);
+            animation: slowSpin 32s linear infinite;
+            pointer-events: none;
+        }
+
+        .singularity-ring::after {
+            content: "";
+            position: absolute;
+            top: -3.5px;
+            left: 50%;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, #d97706 60%, transparent 100%);
+            box-shadow: 0 0 10px rgba(217, 119, 6, 0.55);
+        }
+
+        /* The Circular Singularity Card */
+        .entry-card {
+            position: relative;
+            width: min(86vw, 356px);
+            height: min(86vw, 356px);
+            padding: 26px 30px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.98) 0%, rgba(244, 248, 254, 0.94) 68%, rgba(232, 240, 252, 0.92) 100%);
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            box-shadow:
+                0 24px 64px rgba(15, 23, 42, 0.14),
+                0 0 46px rgba(37, 99, 235, 0.08),
+                inset 0 0 28px rgba(37, 99, 235, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transform-style: preserve-3d;
+            will-change: transform, opacity, filter;
+            transition:
+                transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+            animation: cardFloat 4.8s ease-in-out infinite;
+            outline: none;
+        }
+
+        .entry-card::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(130deg,
+                    rgba(217, 119, 6, 0.55),
+                    rgba(37, 99, 235, 0.45),
+                    rgba(100, 116, 139, 0.32),
+                    rgba(217, 119, 6, 0.55));
+            background-size: 240% 240%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.65;
+            animation: borderShimmer 7s linear infinite;
+            pointer-events: none;
+        }
+
+        .entry-card::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(37, 99, 235, 0.14);
+            box-shadow: inset 0 0 18px rgba(217, 119, 6, 0.07);
+            pointer-events: none;
+            transition: transform 0.55s ease-in, opacity 0.45s ease-in;
+        }
+
+        .entry-card:hover,
+        .entry-card:focus-visible {
+            border-color: rgba(37, 99, 235, 0.4);
+            box-shadow:
+                0 28px 72px rgba(15, 23, 42, 0.17),
+                0 0 42px rgba(217, 119, 6, 0.14),
+                0 0 64px rgba(37, 99, 235, 0.14);
+        }
+
+        .entry-card:hover .card-atom-svg {
+            transform: scale(1.07);
+        }
+
+        .entry-card:hover .card-cta {
+            background: linear-gradient(90deg, rgba(217, 119, 6, 0.14), rgba(37, 99, 235, 0.14));
+            border-color: rgba(15, 23, 42, 0.3);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Ignite core portal light and tilt into dive angle */
+        .entry-card.is-charging {
+            animation: none !important;
+            transform: perspective(1000px) rotateX(8deg) rotateY(-10deg) rotateZ(-2deg) scale(0.92) !important;
+            filter: brightness(1.35);
+            box-shadow:
+                0 0 75px rgba(255, 255, 255, 0.98),
+                0 0 115px rgba(245, 158, 11, 0.52),
+                inset 0 0 55px rgba(255, 250, 235, 0.9);
+            transition: transform 0.15s ease-in, filter 0.15s ease-in, box-shadow 0.15s ease-in;
+        }
+
+        /* Expand circular portal past the viewport edges so user enters inside */
+        .entry-card.is-exploding {
+            animation: none !important;
+            transform: perspective(1000px) rotateX(14deg) rotateY(-16deg) rotateZ(-4deg) scale(8.2) !important;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0.45) 75%, rgba(217, 119, 6, 0.18) 100%);
+            opacity: 0 !important;
+            filter: blur(8px) brightness(1.5);
+            transition:
+                transform 0.72s ease-in,
+                opacity 0.62s ease-in,
+                filter 0.65s ease-in,
+                background 0.35s ease-in;
+            pointer-events: none;
+        }
+
+        .entry-card.is-exploding>* {
+            opacity: 0 !important;
+            transform: scale(1.65) translateZ(40px) !important;
+            transition: opacity 0.22s ease-in, transform 0.38s ease-in !important;
+        }
+
+        /* Miniature Atom Emblem in Circular Card */
+        .card-atom-wrap {
+            position: relative;
+            width: clamp(66px, 19vw, 88px);
+            height: clamp(66px, 19vw, 88px);
+            margin: 0 auto 10px;
+            display: grid;
+            place-items: center;
+            transform: translateZ(26px);
+        }
+
+        .card-atom-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            transition: transform 0.35s ease;
+            filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.14));
+        }
+
+        .atom-orbit {
+            fill: none;
+            stroke-width: 1.4;
+            stroke-linecap: round;
+            transform-origin: 60px 60px;
+        }
+
+        .atom-orbit-1 {
+            stroke: url(#orbitGradBlue);
+            animation: orbitPulse 4.2s linear infinite;
+        }
+
+        .atom-orbit-2 {
+            stroke: url(#orbitGradWarm);
+            animation: orbitPulse 5.1s linear infinite reverse;
+        }
+
+        .atom-orbit-3 {
+            stroke: url(#orbitGradSlate);
+            animation: orbitPulse 3.6s linear infinite;
+        }
+
+        .nucleus-core {
+            animation: nucleusBeat 2.2s ease-in-out infinite;
+            transform-origin: 60px 60px;
+        }
+
+        .card-eyebrow {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 5px;
+            transform: translateZ(18px);
+        }
+
+        .card-title {
+            margin: 0 0 7px;
+            font-size: clamp(1.2rem, 4.8vw, 1.45rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #9a3412 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transform: translateZ(22px);
+        }
+
+        .card-desc {
+            margin: 0 0 15px;
+            max-width: 236px;
+            font-size: clamp(0.76rem, 3.2vw, 0.85rem);
+            line-height: 1.45;
+            color: var(--ink-muted);
+            transform: translateZ(14px);
+        }
+
+        .card-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 17px;
+            border-radius: 999px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--ink-main);
+            background: linear-gradient(90deg, rgba(217, 119, 6, 0.08), rgba(37, 99, 235, 0.08));
+            border: 1px solid rgba(15, 23, 42, 0.16);
+            transition: all 0.3s ease;
+            transform: translateZ(20px);
+        }
+
+        .cta-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, #d97706 65%, transparent 100%);
+            box-shadow: 0 0 8px rgba(217, 119, 6, 0.7);
+            animation: dotPing 1.8s ease-in-out infinite;
+        }
+
+        /* =========================================================
+               2. TRANSFORMING FULL PAGE CONTENT (.entry_anim)
+               ========================================================= */
+        .page-shell {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            padding: clamp(28px, 5vw, 68px) clamp(16px, 4vw, 32px) 84px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .entry_anim {
+            width: min(100%, 760px);
+            background: transparent;
+            border: none;
+            border-radius: 28px;
+            padding: clamp(24px, 5vw, 48px);
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+
+            /* Pre-zoom deep-space angled origin state */
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform-origin: center top;
+            transform: perspective(1200px) translate3d(7vw, var(--origin-dy, 16vh), 0) rotateX(18deg) rotateY(-20deg) rotateZ(5deg) scale(0.18);
+            filter: blur(10px) brightness(1.35);
+            will-change: transform, opacity, filter;
+            transition:
+                transform 0.82s ease-in,
+                opacity 0.72s ease-in,
+                filter 0.72s ease-in,
+                visibility 0s linear 0s;
+        }
+
+        .entry_anim.is-revealed {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+            filter: blur(0px) brightness(1);
+        }
+
+        /* Staggered ease-in zoom popup for direct blocks inside .entry_anim */
+        .entry_anim>* {
+            opacity: 0;
+            transform: translateY(14px) scale(0.96);
+            transition:
+                opacity 0.52s ease-in,
+                transform 0.52s ease-in;
+        }
+
+        .entry_anim.is-revealed>* {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .entry_anim.is-revealed>*:nth-child(1) {
+            transition-delay: 0.12s;
+        }
+
+        .entry_anim.is-revealed>*:nth-child(2) {
+            transition-delay: 0.16s;
+        }
+
+        .entry_anim.is-revealed>*:nth-child(3) {
+            transition-delay: 0.20s;
+        }
+
+        .entry_anim.is-revealed>*:nth-child(4) {
+            transition-delay: 0.24s;
+        }
+
+        .entry_anim.is-revealed>*:nth-child(5) {
+            transition-delay: 0.28s;
+        }
+
+        .entry_anim.is-revealed>*:nth-child(6) {
+            transition-delay: 0.32s;
+        }
+
+        .entry_anim.is-revealed>*:nth-child(n+7) {
+            transition-delay: 0.36s;
+        }
+
+        /* Content Typography & Natural Light Styling */
+        .entry_anim h1 {
+            margin: 0 0 16px;
+            font-size: clamp(2.1rem, 5vw, 3.35rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #9a3412 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .entry_anim h2 {
+            margin: 38px 0 12px;
+            font-size: clamp(1.45rem, 3vw, 1.95rem);
+            font-weight: 700;
+            color: var(--ink-main);
+            letter-spacing: -0.01em;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+        }
+
+        .entry_anim h3 {
+            margin: 28px 0 10px;
+            font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .entry_anim p {
+            margin: 0 0 16px;
+            font-size: 1.06rem;
+            line-height: 1.78;
+            color: var(--ink-body);
+            font-weight: 400;
+            text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9);
+        }
+
+        .phrase1,
+        .phrase2,
+        .phrase3,
+        .phrase4,
+        .phrase5 {
+            margin: 18px 0;
+            padding: 16px 20px;
+            border-radius: 14px;
+            background: transparent;
+            border-left: 3px solid var(--cherenkov);
+            box-shadow: none;
+        }
+
+        .phrase3,
+        .phrase5 {
+            border-left-color: var(--ember);
+            background: transparent;
+        }
+
+        .phrase1 p,
+        .phrase2 p,
+        .phrase3 p,
+        .phrase4 p,
+        .phrase5 p {
+            margin: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.04rem;
+            font-weight: 500;
+            color: var(--ink-main);
+        }
+
+        .book {
+            margin-top: 34px;
+            padding: clamp(20px, 3.5vw, 32px);
+            border-radius: 20px;
+            background: transparent;
+            border: 1px solid rgba(180, 83, 9, 0.22);
+            box-shadow: none;
+        }
+
+        .book h3:first-child {
+            margin-top: 0;
+            color: var(--amber);
+        }
+
+        /* Subtle Replay Control */
+        .replay-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(15, 23, 42, 0.15);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--ink-main);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .replay-btn.is-visible {
+            opacity: 0.85;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .replay-btn:hover {
+            opacity: 1;
+            border-color: var(--amber);
+            box-shadow: 0 8px 24px rgba(180, 83, 9, 0.16);
+        }
+
+        /* Keyframes */
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes haloPulse {
+
+            0%,
+            100% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.07);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slowSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes borderShimmer {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes orbitPulse {
+            0% {
+                stroke-dashoffset: 0;
+            }
+
+            100% {
+                stroke-dashoffset: -208;
+            }
+        }
+
+        @keyframes nucleusBeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.13);
+            }
+        }
+
+        @keyframes dotPing {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.4);
+                opacity: 0.55;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .entry-card,
+            .singularity-halo,
+            .singularity-ring,
+            .nucleus-core,
+            .cta-dot {
+                animation: none !important;
+            }
+
+            .entry_anim {
+                transform: scale(0.96);
+                filter: none;
+                transition: opacity 0.4s ease, transform 0.4s ease;
+            }
+
+            .entry_anim>* {
+                transform: none;
+                transition: opacity 0.35s ease;
+            }
+        }
+    </style>
+</head>
+
+<body class="entry-locked">
+    <div class="bg-artwork" aria-hidden="true"></div>
+    <canvas id="ambient-cosmos" aria-hidden="true"></canvas>
+    <canvas id="bigbang-canvas" aria-hidden="true"></canvas>
+
+    <!-- Compact Entry Card Overlay -->
+    <div class="entry-stage" id="entryStage">
+        <div class="singularity-halo" aria-hidden="true"></div>
+        <div class="singularity-ring" aria-hidden="true"></div>
+
+        <div class="entry-card" id="entryCard" role="button" tabindex="0"
+            aria-label="Ignite Big Bang animation and reveal Quantum Mechanics page">
+            <div class="card-atom-wrap" aria-hidden="true">
+                <svg class="card-atom-svg" viewBox="0 0 120 120">
+                    <defs>
+                        <radialGradient id="nucleusGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="32%" stop-color="#f59e0b" stop-opacity="0.72" />
+                            <stop offset="68%" stop-color="#2563eb" stop-opacity="0.22" />
+                            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                        </radialGradient>
+                        <linearGradient id="orbitGradBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.14" />
+                            <stop offset="50%" stop-color="#1d4ed8" stop-opacity="0.78" />
+                            <stop offset="100%" stop-color="#2563eb" stop-opacity="0.14" />
+                        </linearGradient>
+                        <linearGradient id="orbitGradWarm" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#d97706" stop-opacity="0.14" />
+                            <stop offset="50%" stop-color="#b45309" stop-opacity="0.78" />
+                            <stop offset="100%" stop-color="#d97706" stop-opacity="0.14" />
+                        </linearGradient>
+                        <linearGradient id="orbitGradSlate" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#475569" stop-opacity="0.12" />
+                            <stop offset="50%" stop-color="#334155" stop-opacity="0.65" />
+                            <stop offset="100%" stop-color="#475569" stop-opacity="0.12" />
+                        </linearGradient>
+                        <radialGradient id="electronGlowBlue" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="45%" stop-color="#2563eb" />
+                            <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
+                        </radialGradient>
+                        <radialGradient id="electronGlowWarm" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="45%" stop-color="#d97706" />
+                            <stop offset="100%" stop-color="#d97706" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Tilted orbital ellipses -->
+                    <g transform="rotate(-28 60 60)">
+                        <ellipse class="atom-orbit atom-orbit-1" cx="60" cy="60" rx="48" ry="18"
+                            stroke-dasharray="180 28" />
+                        <circle cx="60" cy="60" r="5.5" fill="url(#electronGlowBlue)">
+                            <animateMotion dur="2.5s" repeatCount="indefinite"
+                                path="M 48 0 A 48 18 0 1 1 -48 0 A 48 18 0 1 1 48 0" />
+                        </circle>
+                    </g>
+
+                    <g transform="rotate(32 60 60)">
+                        <ellipse class="atom-orbit atom-orbit-2" cx="60" cy="60" rx="48" ry="18"
+                            stroke-dasharray="172 36" />
+                        <circle cx="60" cy="60" r="5.2" fill="url(#electronGlowWarm)">
+                            <animateMotion dur="3.2s" repeatCount="indefinite"
+                                path="M -48 0 A 48 18 0 1 1 48 0 A 48 18 0 1 1 -48 0" />
+                        </circle>
+                    </g>
+
+                    <g transform="rotate(90 60 60)">
+                        <ellipse class="atom-orbit atom-orbit-3" cx="60" cy="60" rx="48" ry="18"
+                            stroke-dasharray="168 40" />
+                        <circle cx="60" cy="60" r="5" fill="url(#electronGlowBlue)">
+                            <animateMotion dur="2.1s" repeatCount="indefinite"
+                                path="M 48 0 A 48 18 0 1 1 -48 0 A 48 18 0 1 1 48 0" />
+                        </circle>
+                    </g>
+
+                    <!-- Soft luminous nucleus -->
+                    <circle cx="60" cy="60" r="23" fill="url(#nucleusGlow)" opacity="0.9" />
+                    <g class="nucleus-core">
+                        <circle cx="57.5" cy="58.5" r="3.8" fill="#2563eb" opacity="0.9" />
+                        <circle cx="62.5" cy="59.5" r="3.7" fill="#d97706" opacity="0.9" />
+                        <circle cx="60" cy="62.5" r="3.6" fill="#9a3412" opacity="0.85" />
+                        <circle cx="60" cy="57.5" r="3.2" fill="#ffffff" />
+                    </g>
+                </svg>
+            </div>
+
+            <div class="card-eyebrow">Quantum Singularity</div>
+            <h2 class="card-title">Quantum Mechanics</h2>
+            <p class="card-desc">A compressed universe of atomic energy awaits inside.</p>
+            <span class="card-cta">
+                <span class="cta-dot" aria-hidden="true"></span>
+                Click to Ignite Big Bang
+            </span>
+        </div>
+    </div>
+
+    <!-- Full Page Content -->
+    <main class="page-shell">
+        <div class="entry_anim" id="entryContent">
+            <h1>Quantum Mechanics</h1>
+            <p>Quantum mechanics is the study of the behaviour of matter at atomic and subatomic scales.</p>
+            <h2>Atom</h2>
+            <p>Everyone is excited about the capabilities of atoms and their future possibilities in technology and
+                energy. However, we should also know their destructive capabilities. They may seem mysterious and
+                intriguing to us, but they are also dangerous."</p>
+            <h3>Destructive power of Quantum Mechanics</h3>
+            <p>"A single atom releases only a tiny amount of energy on its own, but an uncontrolled fission chain
+                reaction—along with fusion—across trillions of atoms can release massive destructive energy. This
+                process converts a tiny amount of mass into extreme heat, blast waves, and ionizing radiation via E =
+                mc².</p><!--animation of fission and fusion-->
+
+            <h2>Begining of destructive era of Quantum mechanics</h2>
+            <p>On August 6, 1945, 13-year-old Setsuko Thurlow was on the second floor of an Army headquarters building
+                in Hiroshima, Japan. About 1.8 kilometers away, the United States detonated an atomic bomb. The initial
+                blast wave threw Setsuko into the air and knocked her unconscious as the building collapsed around her.
+                Fortunately, she survived without major internal injuries and got cover from the blast wave. When she
+                regained consciousness in the darkness, she heard the faint cries of her classmates screaming, "Mother,
+                help me! God, help me!". After a soldier helped her crawl out from beneath the rubble, she saw a sky
+                darkened by thick smoke. Through the haze, ghostly figures appeared to be moving—only for her to realize
+                they were not spirits, but other survivors who was burnt and
+                ********************************************************************* </p>
+            <p>This was the aftermath in Hiroshima after the US dropped the atomic bomb in August 1945, which killed
+                around 140,000 people by the end of the year.</p>
+            <p> Today, nine countries have nuclear weapons—many of which use fusion alongside fission and can be up to
+                hundreds or even 1,000 times more powerful than the bomb used on Hiroshima which is fission(atom)bomb.
+            </p>
+            <div class="phrase1">
+                <!--animation-->
+                <p>---------------People tends to vastly underestmiate the power of nuclear and atomic energy.</p>
+            </div>
+            <div class="phrase2">
+                <!--animation-->
+                <p>---------------The power of an atom is beyond what you can think.</p>
+            </div>
+            <div class="phrase3">
+                <p>---------------If a nuclear war breakout all it takes is 33 minutes to destroy the planet.</p>
+            </div>
+            <div class="phrase4">
+                <p>---------------"Every nation wants to win at any cost except the cost and consequences of nuclear
+                    war." --Annie Jacobsen's earlier book - Surprise, Kill, Vanish</p>
+            </div>
+            <div class="phrase5">
+                <p>---------------The survivors will envy the dead</p>
+            </div>
+
+            <div class="book">
+                <h3>Nuclear war: A scenario</h3>
+                <p>------Nuclear War: A Scenario is a 2024 book by American journalist Annie Jacobsen, published by
+                    Dutton and Transworld. The book combines historical analysis of U.S. nuclear war planning with a
+                    minute-by-minute account of a hypothetical first strike by North Korea against the United States,
+                    showing how the conflict escalates into global thermonuclear war leading to nuclear winter, 5
+                    billion deaths, and the eventual collapse of civilization. The book presents a fictional but
+                    fact-based nuclear war scenario.</p>
+                <h3> The scenario</h3>
+                <p> I:North Korea launches a surprise ICBM toward Washington, D.C., followed by a second nuclear missile
+                    targeting California. U.S. defense systems fail to intercept either warhead. The president,
+                    initially evacuated to safety and orders a massive retaliatory strike of 83 warheads against North
+                    Korea.</p>
+                <p> II: Russia's flawed Tundra satellite system overestimates the number of incoming U.S. missiles,
+                    leading Russia to conclude that it is under attack and retaliates with over 900 nuclear warheads
+                    aimed at the U.S. and NATO countries and America will sent another 1000+ ICBM to Russia.</p>
+                <p> In a single country atleast 1000 cities will be destroyed.</p>
+                <p> Ⅲ: Climate in global nuclear appocalypse -
+                    The smoke and soot released by this war will cover Earth's atmosphere, resulting in a nuclear winter
+                    that can extend for several years. As a result, sunlight will be blocked by 70%, plants will die,
+                    and Earth will plunge into darkness.
+                </p>
+                <p> IV: A full-scale nuclear winter could last 10 years and trigger a global famine that kills over 5
+                    billion people. During this period, smoke and nitrogen oxides would destroy up to 75% of the ozone
+                    layer—exposing survivors to extreme UV radiation once the soot clears and risking the collapse of
+                    civilization.</p>
+            </div>
+        </div>
+    </main>
+
+    <button class="replay-btn" id="replayEntryBtn" type="button" title="Replay Big Bang Entry">
+        &#x21bb; Replay Big Bang
+    </button>
+
+    <script>
+        (function () {
+            const entryStage = document.getElementById('entryStage');
+            const entryCard = document.getElementById('entryCard');
+            const entryContent = document.getElementById('entryContent');
+            const replayBtn = document.getElementById('replayEntryBtn');
+            const ambientCanvas = document.getElementById('ambient-cosmos');
+            const bangCanvas = document.getElementById('bigbang-canvas');
+            const ambientCtx = ambientCanvas.getContext('2d');
+            const bangCtx = bangCanvas.getContext('2d');
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Natural radiation tones tuned for crisp gradient contrast on a white background
+            const RADIATION_TONES = [
+                { r: 217, g: 119, b: 6 },   // Solar amber
+                { r: 37, g: 99, b: 235 },   // Cherenkov blue
+                { r: 180, g: 83, b: 9 },    // Warm thermal ochre
+                { r: 51, g: 65, b: 85 },    // Deep atmospheric slate
+                { r: 154, g: 52, b: 18 }    // Cooling copper ember
+            ];
+
+            let vw = window.innerWidth;
+            let vh = window.innerHeight;
+            let dpr = Math.min(window.devicePixelRatio || 1, 2);
+            let hasExploded = false;
+            let bangAnimId = null;
+
+            function rgbaStr(tone, alpha) {
+                return `rgba(${tone.r}, ${tone.g}, ${tone.b}, ${Math.max(0, Math.min(1, alpha))})`;
+            }
+
+            function lerpTone(a, b, t) {
+                const k = Math.max(0, Math.min(1, t));
+                return {
+                    r: Math.round(a.r + (b.r - a.r) * k),
+                    g: Math.round(a.g + (b.g - a.g) * k),
+                    b: Math.round(a.b + (b.b - a.b) * k)
+                };
+            }
+
+            function resizeCanvases() {
+                vw = window.innerWidth;
+                vh = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                [ambientCanvas, bangCanvas].forEach((canvas) => {
+                    canvas.width = Math.floor(vw * dpr);
+                    canvas.height = Math.floor(vh * dpr);
+                    canvas.style.width = vw + 'px';
+                    canvas.style.height = vh + 'px';
+                });
+
+                ambientCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                bangCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            resizeCanvases();
+            window.addEventListener('resize', resizeCanvases);
+
+            /* ---------------------------------------------------------
+               SOFT GRADIENT PARTICLE & DENSE SMALL ATOM RENDERERS
+               --------------------------------------------------------- */
+            function drawGradientOrb(ctx, x, y, radius, tone, alpha) {
+                if (alpha <= 0.005 || radius <= 0.2) return;
+                const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
+                grad.addColorStop(0, `rgba(255, 252, 242, ${alpha})`);
+                grad.addColorStop(0.32, rgbaStr(tone, alpha * 0.82));
+                grad.addColorStop(0.68, rgbaStr(tone, alpha * 0.28));
+                grad.addColorStop(1, rgbaStr(tone, 0));
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function drawRadiativeAtom(ctx, x, y, radius, angle, tone, alpha) {
+                if (alpha <= 0.005) return;
+                ctx.save();
+                ctx.translate(x, y);
+
+                // Subtle orbital probability cloud
+                const cloudGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, radius * 1.45);
+                cloudGrad.addColorStop(0, rgbaStr(tone, alpha * 0.2));
+                cloudGrad.addColorStop(0.6, rgbaStr(tone, alpha * 0.06));
+                cloudGrad.addColorStop(1, rgbaStr(tone, 0));
+                ctx.fillStyle = cloudGrad;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 1.45, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Bright luminous nucleus core framed by gradient
+                drawGradientOrb(ctx, 0, 0, Math.max(2.1, radius * 0.44), tone, alpha);
+
+                // Three compact orbital shells with gradient stroke & tiny electrons
+                for (let i = 0; i < 3; i++) {
+                    ctx.save();
+                    ctx.rotate(angle + (i * Math.PI) / 3);
+
+                    const orbitGrad = ctx.createLinearGradient(-radius, 0, radius, 0);
+                    orbitGrad.addColorStop(0, rgbaStr(tone, alpha * 0.16));
+                    orbitGrad.addColorStop(0.5, rgbaStr(tone, alpha * 0.62));
+                    orbitGrad.addColorStop(1, rgbaStr(tone, alpha * 0.16));
+
+                    ctx.strokeStyle = orbitGrad;
+                    ctx.lineWidth = Math.max(0.55, radius * 0.09);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, radius, radius * 0.36, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Tiny orbiting electron
+                    const ePhase = angle * (1.7 + i * 0.4) + i * 2.1;
+                    const ex = Math.cos(ePhase) * radius;
+                    const ey = Math.sin(ePhase) * radius * 0.36;
+                    drawGradientOrb(ctx, ex, ey, Math.max(1.4, radius * 0.25), tone, alpha * 0.92);
+                    ctx.restore();
+                }
+
+                ctx.restore();
+            }
+
+            /* ---------------------------------------------------------
+               AMBIENT BACKGROUND PARTICLES & DENSE SMALL ATOMS
+               --------------------------------------------------------- */
+            const ambientMotes = Array.from({ length: 78 }, (_, idx) => ({
+                x: Math.random() * vw,
+                y: Math.random() * vh,
+                vx: (Math.random() - 0.5) * 0.22,
+                vy: (Math.random() - 0.5) * 0.22,
+                r: 1.6 + Math.random() * 2.4,
+                tone: RADIATION_TONES[idx % RADIATION_TONES.length],
+                alpha: 0.14 + Math.random() * 0.22,
+                phase: Math.random() * Math.PI * 2,
+                isMiniAtom: idx % 4 === 0,
+                atomRadius: 4.5 + Math.random() * 3.2
+            }));
+
+            let ambientTick = 0;
+            function renderAmbient() {
+                ambientCtx.clearRect(0, 0, vw, vh);
+                ambientTick += 0.012;
+
+                for (let i = 0; i < ambientMotes.length; i++) {
+                    const m = ambientMotes[i];
+                    if (!prefersReducedMotion) {
+                        m.x += m.vx;
+                        m.y += m.vy;
+                    }
+                    if (m.x < -24) m.x = vw + 24;
+                    if (m.x > vw + 24) m.x = -24;
+                    if (m.y < -24) m.y = vh + 24;
+                    if (m.y > vh + 24) m.y = -24;
+
+                    const pulse = 0.7 + 0.3 * Math.sin(ambientTick + m.phase);
+                    if (m.isMiniAtom) {
+                        drawRadiativeAtom(ambientCtx, m.x, m.y, m.atomRadius, ambientTick * 0.8 + m.phase, m.tone, m.alpha * 0.85 * pulse);
+                    } else {
+                        drawGradientOrb(ambientCtx, m.x, m.y, m.r, m.tone, m.alpha * pulse);
+                    }
+                }
+
+                requestAnimationFrame(renderAmbient);
+            }
+            renderAmbient();
+
+            /* ---------------------------------------------------------
+               3D HOVER PARALLAX ON THE LITTLE CARD
+               --------------------------------------------------------- */
+            entryCard.addEventListener('mousemove', (e) => {
+                if (hasExploded || prefersReducedMotion) return;
+                const rect = entryCard.getBoundingClientRect();
+                const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                entryCard.style.animation = 'none';
+                entryCard.style.transform = `rotateY(${nx * 13}deg) rotateX(${-ny * 13}deg) scale(1.025)`;
+            });
+
+            entryCard.addEventListener('mouseleave', () => {
+                if (hasExploded) return;
+                entryCard.style.transform = '';
+                entryCard.style.animation = '';
+            });
+
+            /* ---------------------------------------------------------
+               3D UNIVERSE ZOOM-IN WITH LIGHT & RADIATIONS ENGINE
+               --------------------------------------------------------- */
+            function launchUniverseZoom(originX, originY) {
+                if (bangAnimId) {
+                    cancelAnimationFrame(bangAnimId);
+                    bangAnimId = null;
+                }
+
+                const maxRadius = Math.hypot(Math.max(originX, vw - originX), Math.max(originY, vh - originY)) * 1.15;
+                const rayCount = prefersReducedMotion ? 14 : 46;
+                const warpStreakCount = prefersReducedMotion ? 30 : 185;
+                const moteCount = prefersReducedMotion ? 20 : 80;
+                const atomCount = prefersReducedMotion ? 14 : 58;
+
+                // 1. Expanding ambient light & Cherenkov radiation halos from vanishing point
+                const plasmaClouds = [
+                    { radius: 14, targetR: maxRadius * 0.52, speed: 0.075, tone: RADIATION_TONES[0], alpha: 0.34 },
+                    { radius: 12, targetR: maxRadius * 0.72, speed: 0.052, tone: RADIATION_TONES[1], alpha: 0.28 },
+                    { radius: 10, targetR: maxRadius * 0.38, speed: 0.09, tone: RADIATION_TONES[2], alpha: 0.22 }
+                ];
+
+                // 2. Angled 3D Portal Ingress Rings (circular rims flying past camera as you go inside)
+                const portalRings = prefersReducedMotion
+                    ? []
+                    : Array.from({ length: 6 }, (_, idx) => ({
+                          z: 0.65 + idx * 0.22,
+                          zSpeed: 0.024,
+                          accel: 1.035,
+                          baseRadius: 155,
+                          tone: idx % 2 === 0 ? RADIATION_TONES[1] : RADIATION_TONES[0],
+                          alpha: 0.58 - idx * 0.05
+                      }));
+
+                // 2b. Radial radiation shockwaves expanding as we dive forward
+                const shockwaves = [
+                    { radius: 4, width: 60, speed: 18.5, tone: RADIATION_TONES[0], alpha: 0.72, delay: 0 },
+                    { radius: 3, width: 98, speed: 14.2, tone: RADIATION_TONES[1], alpha: 0.54, delay: 4 },
+                    { radius: 2, width: 126, speed: 10.8, tone: RADIATION_TONES[2], alpha: 0.38, delay: 10 }
+                ];
+
+                // 3. Radiant light beams / ionizing rays pouring from the universe core
+                const radiationRays = Array.from({ length: rayCount }, (_, idx) => {
+                    const angle = (idx / rayCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+                    const isBlue = idx % 2 === 0;
+                    return {
+                        angle,
+                        rotSpeed: (Math.random() - 0.5) * 0.0028,
+                        spread: 0.009 + Math.random() * 0.032,
+                        length: 18,
+                        maxLength: maxRadius * (0.48 + Math.random() * 0.55),
+                        growth: 0.095 + Math.random() * 0.085,
+                        tone: isBlue ? RADIATION_TONES[1] : RADIATION_TONES[0],
+                        alpha: 0.2 + Math.random() * 0.26,
+                        decay: 0.955 + Math.random() * 0.015
+                    };
+                });
+
+                // 4. 3D Warp Radiation & Light Streaks (zooming toward camera in z-depth)
+                const warpStreaks = Array.from({ length: warpStreakCount }, (_, i) => {
+                    const angle = Math.random() * Math.PI * 2;
+                    const radial = 0.04 + Math.pow(Math.random(), 0.85) * 0.92;
+                    const z = 0.42 + Math.random() * 1.05;
+                    const isCherenkov = i % 2 === 0;
+                    return {
+                        x3d: Math.cos(angle) * radial * vw * 0.36,
+                        y3d: Math.sin(angle) * radial * vh * 0.36,
+                        z,
+                        prevZ: z,
+                        zSpeed: 0.018 + Math.random() * 0.032,
+                        accel: 1.032,
+                        baseWidth: 1.0 + Math.random() * 1.8,
+                        startTone: isCherenkov ? RADIATION_TONES[1] : RADIATION_TONES[0],
+                        coolTone: isCherenkov ? RADIATION_TONES[3] : RADIATION_TONES[4],
+                        life: 0,
+                        maxLife: 62 + Math.random() * 44,
+                        alpha: 0.78 + Math.random() * 0.22
+                    };
+                });
+
+                // 5. Soft radiative glow motes drifting outward from the light core
+                const radiationMotes = Array.from({ length: moteCount }, () => {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = (1.6 + Math.random() * 13) * (vw < 600 ? 0.8 : 1);
+                    return {
+                        x: originX + (Math.random() - 0.5) * 6,
+                        y: originY + (Math.random() - 0.5) * 6,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        drag: 0.968 + Math.random() * 0.016,
+                        radius: 5 + Math.random() * 12,
+                        tone: RADIATION_TONES[Math.floor(Math.random() * RADIATION_TONES.length)],
+                        alpha: 0.34 + Math.random() * 0.4,
+                        decay: 0.008 + Math.random() * 0.007
+                    };
+                });
+
+                // 6. 3D Zooming Small Dense Atoms rushing past the camera
+                const zoomAtoms = Array.from({ length: atomCount }, (_, i) => {
+                    const angle = (i / atomCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.38;
+                    const radial = 0.06 + Math.pow(Math.random(), 0.85) * 0.78;
+                    const z = 0.45 + Math.random() * 1.05;
+                    return {
+                        x3d: Math.cos(angle) * radial * vw * 0.32,
+                        y3d: Math.sin(angle) * radial * vh * 0.32,
+                        z,
+                        zSpeed: 0.013 + Math.random() * 0.02,
+                        accel: 1.024,
+                        baseRadius: 3.2 + Math.random() * 3.6,
+                        spin: Math.random() * Math.PI * 2,
+                        spinSpeed: (Math.random() - 0.5) * 0.14 + 0.06,
+                        tone: RADIATION_TONES[i % 3],
+                        age: 0,
+                        alpha: 0.92
+                    };
+                });
+
+                let frame = 0;
+                let spotAlpha = prefersReducedMotion ? 0.55 : 1.0;
+                let spotRadius = 16;
+                let coronaAlpha = prefersReducedMotion ? 0.45 : 0.94;
+                let coronaRadius = 44;
+
+                // Angled 3D camera banking & perspective tilt
+                const tiltAngle = -0.3;
+                const yawShiftX = 0.085 * vw;
+                const pitchShiftY = -0.065 * vh;
+
+                function step() {
+                    frame++;
+                    const camT = prefersReducedMotion ? 0 : Math.min(1, frame / 55);
+                    const camEase = 1 - Math.pow(1 - camT, 2);
+                    const vpX = originX + yawShiftX * camEase;
+                    const vpY = originY + pitchShiftY * camEase;
+
+                    bangCtx.clearRect(0, 0, vw, vh);
+                    bangCtx.save();
+                    bangCtx.globalCompositeOperation = 'source-over';
+
+                    // 1. Expanding Ambient Light & Radiation Halos
+                    for (let i = plasmaClouds.length - 1; i >= 0; i--) {
+                        const c = plasmaClouds[i];
+                        c.radius += (c.targetR - c.radius) * c.speed;
+                        c.alpha *= 0.964;
+                        if (c.alpha <= 0.005) {
+                            plasmaClouds.splice(i, 1);
+                            continue;
+                        }
+                        const pGrad = bangCtx.createRadialGradient(vpX, vpY, 0, vpX, vpY, c.radius);
+                        pGrad.addColorStop(0, rgbaStr(c.tone, c.alpha));
+                        pGrad.addColorStop(0.45, rgbaStr(c.tone, c.alpha * 0.42));
+                        pGrad.addColorStop(1, rgbaStr(c.tone, 0));
+                        bangCtx.fillStyle = pGrad;
+                        bangCtx.beginPath();
+                        bangCtx.arc(vpX, vpY, c.radius, 0, Math.PI * 2);
+                        bangCtx.fill();
+                    }
+
+                    // 2. Radiant Light Beams / God-Rays angled from vanishing point
+                    for (let i = radiationRays.length - 1; i >= 0; i--) {
+                        const ray = radiationRays[i];
+                        ray.angle += ray.rotSpeed + 0.0022;
+                        ray.length += (ray.maxLength - ray.length) * ray.growth;
+                        ray.alpha *= ray.decay;
+                        if (ray.alpha <= 0.005) {
+                            radiationRays.splice(i, 1);
+                            continue;
+                        }
+
+                        const tipX = vpX + Math.cos(ray.angle) * ray.length;
+                        const tipY = vpY + Math.sin(ray.angle) * ray.length;
+                        const rayGrad = bangCtx.createLinearGradient(vpX, vpY, tipX, tipY);
+                        rayGrad.addColorStop(0, `rgba(255, 252, 240, ${ray.alpha})`);
+                        rayGrad.addColorStop(0.2, rgbaStr(ray.tone, ray.alpha * 0.72));
+                        rayGrad.addColorStop(1, rgbaStr(ray.tone, 0));
+
+                        const leftX = vpX + Math.cos(ray.angle - ray.spread) * ray.length;
+                        const leftY = vpY + Math.sin(ray.angle - ray.spread) * ray.length;
+                        const rightX = vpX + Math.cos(ray.angle + ray.spread) * ray.length;
+                        const rightY = vpY + Math.sin(ray.angle + ray.spread) * ray.length;
+
+                        bangCtx.fillStyle = rayGrad;
+                        bangCtx.beginPath();
+                        bangCtx.moveTo(vpX, vpY);
+                        bangCtx.lineTo(leftX, leftY);
+                        bangCtx.lineTo(rightX, rightY);
+                        bangCtx.closePath();
+                        bangCtx.fill();
+                    }
+
+                    // 3. Angled 3D Elliptical Gradient Shockwaves
+                    for (let i = shockwaves.length - 1; i >= 0; i--) {
+                        const sw = shockwaves[i];
+                        if (frame < sw.delay) continue;
+                        sw.radius += sw.speed;
+                        sw.speed *= 0.976;
+                        sw.alpha *= 0.95;
+
+                        if (sw.alpha <= 0.006 || sw.radius > maxRadius * 1.15) {
+                            shockwaves.splice(i, 1);
+                            continue;
+                        }
+
+                        const innerR = Math.max(0, sw.radius - sw.width);
+                        const outerR = sw.radius + sw.width * 0.55;
+                        bangCtx.save();
+                        bangCtx.translate(vpX, vpY);
+                        bangCtx.rotate(tiltAngle);
+                        bangCtx.scale(1, 0.8);
+                        const swGrad = bangCtx.createRadialGradient(0, 0, innerR, 0, 0, outerR);
+                        swGrad.addColorStop(0, rgbaStr(sw.tone, 0));
+                        swGrad.addColorStop(0.55, rgbaStr(sw.tone, sw.alpha * 0.25));
+                        swGrad.addColorStop(0.76, rgbaStr(sw.tone, sw.alpha * 0.62));
+                        swGrad.addColorStop(0.88, `rgba(255, 252, 244, ${sw.alpha * 0.55})`);
+                        swGrad.addColorStop(1, rgbaStr(sw.tone, 0));
+
+                        bangCtx.fillStyle = swGrad;
+                        bangCtx.beginPath();
+                        bangCtx.arc(0, 0, outerR, 0, Math.PI * 2);
+                        bangCtx.fill();
+                        bangCtx.restore();
+                    }
+
+                    // 3b. Angled 3D Portal Tunnel Rings rushing past viewer
+                    for (let i = portalRings.length - 1; i >= 0; i--) {
+                        const pr = portalRings[i];
+                        pr.z -= pr.zSpeed;
+                        pr.zSpeed *= pr.accel;
+                        if (pr.z <= 0.06) {
+                            portalRings.splice(i, 1);
+                            continue;
+                        }
+                        const r = pr.baseRadius / pr.z;
+                        const edgeFade = Math.min(1, pr.z / 0.22);
+                        const farFade = Math.min(1, (1.85 - pr.z) * 0.9);
+                        const curAlpha = pr.alpha * edgeFade * farFade;
+                        if (curAlpha <= 0.005 || r > maxRadius * 1.8) {
+                            portalRings.splice(i, 1);
+                            continue;
+                        }
+                        bangCtx.save();
+                        bangCtx.translate(vpX - (1.0 - pr.z) * 28, vpY + (1.0 - pr.z) * 18);
+                        bangCtx.rotate(tiltAngle * 0.65);
+                        bangCtx.scale(1, 0.86);
+                        const ringGrad = bangCtx.createRadialGradient(0, 0, Math.max(0, r - 24), 0, 0, r + 24);
+                        ringGrad.addColorStop(0, rgbaStr(pr.tone, 0));
+                        ringGrad.addColorStop(0.5, rgbaStr(pr.tone, curAlpha));
+                        ringGrad.addColorStop(1, rgbaStr(pr.tone, 0));
+                        bangCtx.strokeStyle = ringGrad;
+                        bangCtx.lineWidth = Math.max(2, 10 / pr.z);
+                        bangCtx.beginPath();
+                        bangCtx.arc(0, 0, r, 0, Math.PI * 2);
+                        bangCtx.stroke();
+                        bangCtx.restore();
+                    }
+
+                    // 4. Soft Radiative Glow Motes
+                    for (let i = radiationMotes.length - 1; i >= 0; i--) {
+                        const m = radiationMotes[i];
+                        m.vx *= m.drag;
+                        m.vy *= m.drag;
+                        m.x += m.vx - 0.35;
+                        m.y += m.vy + 0.25;
+                        m.radius += 0.12;
+                        m.alpha -= m.decay;
+
+                        if (m.alpha <= 0.005) {
+                            radiationMotes.splice(i, 1);
+                            continue;
+                        }
+                        drawGradientOrb(bangCtx, m.x, m.y, m.radius, m.tone, m.alpha);
+                    }
+
+                    // 5. 3D Angled Warp Light & Radiation Streaks (zooming past viewer)
+                    for (let i = warpStreaks.length - 1; i >= 0; i--) {
+                        const s = warpStreaks[i];
+                        s.life++;
+                        s.prevZ = s.z;
+                        if (!prefersReducedMotion) {
+                            s.z -= s.zSpeed;
+                            s.zSpeed *= s.accel;
+                        } else {
+                            s.z -= s.zSpeed * 0.45;
+                        }
+
+                        if (s.z <= 0.04 || s.life >= s.maxLife) {
+                            warpStreaks.splice(i, 1);
+                            continue;
+                        }
+
+                        const sx = vpX + s.x3d / s.z - (1.2 - s.z) * 42;
+                        const sy = vpY + s.y3d / s.z + (1.2 - s.z) * 28;
+                        const px = vpX + s.x3d / s.prevZ - (1.2 - s.prevZ) * 42;
+                        const py = vpY + s.y3d / s.prevZ + (1.2 - s.prevZ) * 28;
+
+                        if (sx < -120 || sx > vw + 120 || sy < -120 || sy > vh + 120) {
+                            warpStreaks.splice(i, 1);
+                            continue;
+                        }
+
+                        const depthBoost = Math.min(1, (1.4 - s.z) * 0.9);
+                        const lifeFade = Math.max(0, 1 - Math.pow(s.life / s.maxLife, 1.5));
+                        const curAlpha = s.alpha * depthBoost * lifeFade;
+                        const tone = lerpTone(s.startTone, s.coolTone, s.life / s.maxLife);
+                        const width = s.baseWidth * (0.65 + (1.2 - s.z) * 1.1);
+
+                        const streakGrad = bangCtx.createLinearGradient(px, py, sx, sy);
+                        streakGrad.addColorStop(0, rgbaStr(tone, 0));
+                        streakGrad.addColorStop(0.5, rgbaStr(tone, curAlpha * 0.55));
+                        streakGrad.addColorStop(1, rgbaStr(tone, curAlpha));
+
+                        bangCtx.strokeStyle = streakGrad;
+                        bangCtx.lineWidth = width;
+                        bangCtx.lineCap = 'round';
+                        bangCtx.beginPath();
+                        bangCtx.moveTo(px, py);
+                        bangCtx.lineTo(sx, sy);
+                        bangCtx.stroke();
+
+                        drawGradientOrb(bangCtx, sx, sy, width * 2.1, tone, curAlpha * 0.9);
+                    }
+
+                    // 6. 3D Angled Zooming Dense Small Atoms
+                    for (let i = zoomAtoms.length - 1; i >= 0; i--) {
+                        const a = zoomAtoms[i];
+                        a.age++;
+                        a.spin += a.spinSpeed;
+                        if (!prefersReducedMotion) {
+                            a.z -= a.zSpeed;
+                            a.zSpeed *= a.accel;
+                        } else {
+                            a.z -= a.zSpeed * 0.45;
+                        }
+
+                        if (a.z <= 0.06) {
+                            zoomAtoms.splice(i, 1);
+                            continue;
+                        }
+
+                        const sx = vpX + a.x3d / a.z - (1.2 - a.z) * 38;
+                        const sy = vpY + a.y3d / a.z + (1.2 - a.z) * 24;
+                        if (sx < -60 || sx > vw + 60 || sy < -60 || sy > vh + 60) {
+                            zoomAtoms.splice(i, 1);
+                            continue;
+                        }
+
+                        const scale = Math.min(2.2, 0.55 / Math.max(0.18, a.z));
+                        const fadeIn = Math.min(1, a.age / 8);
+                        const nearFade = a.z < 0.2 ? a.z / 0.2 : 1;
+                        drawRadiativeAtom(bangCtx, sx, sy, a.baseRadius * scale, a.spin, a.tone, a.alpha * fadeIn * nearFade);
+                    }
+
+                    // 7. Bright Angled Light Portal Core
+                    if (coronaAlpha > 0.008) {
+                        coronaRadius += (maxRadius * 0.34 - coronaRadius) * 0.14;
+                        const coronaGrad = bangCtx.createRadialGradient(vpX, vpY, 0, vpX, vpY, coronaRadius);
+                        coronaGrad.addColorStop(0, `rgba(255, 255, 255, ${coronaAlpha})`);
+                        coronaGrad.addColorStop(0.22, `rgba(253, 224, 155, ${coronaAlpha * 0.92})`);
+                        coronaGrad.addColorStop(0.48, `rgba(217, 119, 6, ${coronaAlpha * 0.56})`);
+                        coronaGrad.addColorStop(0.76, `rgba(37, 99, 235, ${coronaAlpha * 0.24})`);
+                        coronaGrad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+                        bangCtx.fillStyle = coronaGrad;
+                        bangCtx.beginPath();
+                        bangCtx.arc(vpX, vpY, coronaRadius, 0, Math.PI * 2);
+                        bangCtx.fill();
+                        coronaAlpha *= 0.9;
+                    }
+
+                    if (spotAlpha > 0.008) {
+                        spotRadius += 4.2;
+                        const spotGrad = bangCtx.createRadialGradient(vpX, vpY, 0, vpX, vpY, spotRadius);
+                        spotGrad.addColorStop(0, `rgba(255, 255, 255, ${spotAlpha})`);
+                        spotGrad.addColorStop(0.42, `rgba(255, 250, 232, ${spotAlpha * 0.95})`);
+                        spotGrad.addColorStop(0.75, `rgba(245, 158, 11, ${spotAlpha * 0.52})`);
+                        spotGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+                        bangCtx.fillStyle = spotGrad;
+                        bangCtx.beginPath();
+                        bangCtx.arc(vpX, vpY, spotRadius, 0, Math.PI * 2);
+                        bangCtx.fill();
+                        spotAlpha *= 0.87;
+                    }
+
+                    bangCtx.restore();
+
+                    const stillAlive =
+                        spotAlpha > 0.008 ||
+                        coronaAlpha > 0.008 ||
+                        plasmaClouds.length > 0 ||
+                        portalRings.length > 0 ||
+                        radiationRays.length > 0 ||
+                        shockwaves.length > 0 ||
+                        radiationMotes.length > 0 ||
+                        warpStreaks.length > 0 ||
+                        zoomAtoms.length > 0;
+
+                    if (stillAlive) {
+                        bangAnimId = requestAnimationFrame(step);
+                    } else {
+                        bangCtx.clearRect(0, 0, vw, vh);
+                        bangAnimId = null;
+                    }
+                }
+
+                bangAnimId = requestAnimationFrame(step);
+            }
+
+            /* ---------------------------------------------------------
+               TRIGGER ENTRY TRANSITION
+               --------------------------------------------------------- */
+            function triggerEntry() {
+                if (hasExploded) return;
+                hasExploded = true;
+
+                const cardRect = entryCard.getBoundingClientRect();
+                const originX = cardRect.left + cardRect.width / 2;
+                const originY = cardRect.top + cardRect.height / 2;
+
+                // Align .entry_anim collapsed origin vertically with the clicked card
+                const contentTopOffset = Math.max(40, originY - entryContent.offsetTop - 90);
+                entryContent.style.setProperty('--origin-dy', `${Math.round(contentTopOffset)}px`);
+
+                // Phase 1: Ignite core light at center
+                entryCard.classList.add('is-charging');
+
+                const chargeDelay = prefersReducedMotion ? 40 : 150;
+
+                setTimeout(() => {
+                    // Phase 2: Zoom forward through the card into the universe
+                    entryCard.classList.remove('is-charging');
+                    entryCard.classList.add('is-exploding');
+                    entryStage.classList.add('is-dismissed');
+
+                    launchUniverseZoom(originX, originY);
+
+                    // Phase 3: Zoom in full page content with ease-in transition
+                    document.body.classList.remove('entry-locked');
+                    window.scrollTo(0, 0);
+
+                    requestAnimationFrame(() => {
+                        entryContent.classList.add('is-revealed');
+                    });
+
+                    // Clean up overlay after fade & show replay control
+                    setTimeout(() => {
+                        entryStage.classList.add('is-gone');
+                        entryStage.setAttribute('aria-hidden', 'true');
+                        replayBtn.classList.add('is-visible');
+                    }, 820);
+                }, chargeDelay);
+            }
+
+            function resetEntry() {
+                hasExploded = false;
+                if (bangAnimId) {
+                    cancelAnimationFrame(bangAnimId);
+                    bangAnimId = null;
+                }
+                bangCtx.clearRect(0, 0, vw, vh);
+
+                replayBtn.classList.remove('is-visible');
+                entryContent.classList.remove('is-revealed');
+                entryCard.classList.remove('is-charging', 'is-exploding');
+                entryCard.style.transform = '';
+                entryCard.style.animation = '';
+
+                entryStage.classList.remove('is-gone', 'is-dismissed');
+                entryStage.removeAttribute('aria-hidden');
+                document.body.classList.add('entry-locked');
+                window.scrollTo(0, 0);
+            }
+
+            entryCard.addEventListener('click', triggerEntry);
+            entryCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerEntry();
+                }
+            });
+            replayBtn.addEventListener('click', resetEntry);
+        })();
+    </script>
+</body>
+
+</html>
