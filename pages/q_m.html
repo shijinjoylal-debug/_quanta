@@ -653,6 +653,7 @@
         }
 
         @media (min-width: 680px) {
+
             .phrase1,
             .phrase4 {
                 margin-left: 6%;
@@ -946,12 +947,12 @@
                 </svg>
             </div>
 
-            <div class="card-eyebrow">Quantum Singularity</div>
+            <div class="card-eyebrow">Quantum World</div>
             <h2 class="card-title">Quantum Mechanics</h2>
-            <p class="card-desc">A compressed universe of atomic energy awaits inside.</p>
+            <p class="card-desc">"Inside awaits a spooky, dangerous, and mysterious quantum realm."</p>
             <span class="card-cta">
                 <span class="cta-dot" aria-hidden="true"></span>
-                Click to Ignite Big Bang
+                Click to Ignite
             </span>
         </div>
     </div>
@@ -1036,7 +1037,7 @@
     </main>
 
     <button class="replay-btn" id="replayEntryBtn" type="button" title="Replay Big Bang Entry">
-        &#x21bb; Replay Big Bang
+        &#x21bb; Replay Ignition
     </button>
 
     <script>
@@ -1248,13 +1249,13 @@
                 const portalRings = prefersReducedMotion
                     ? []
                     : Array.from({ length: 6 }, (_, idx) => ({
-                          z: 0.65 + idx * 0.22,
-                          zSpeed: 0.024,
-                          accel: 1.035,
-                          baseRadius: 155,
-                          tone: idx % 2 === 0 ? RADIATION_TONES[1] : RADIATION_TONES[0],
-                          alpha: 0.58 - idx * 0.05
-                      }));
+                        z: 0.65 + idx * 0.22,
+                        zSpeed: 0.024,
+                        accel: 1.035,
+                        baseRadius: 155,
+                        tone: idx % 2 === 0 ? RADIATION_TONES[1] : RADIATION_TONES[0],
+                        alpha: 0.58 - idx * 0.05
+                    }));
 
                 // 2b. Radial radiation shockwaves expanding as we dive forward
                 const shockwaves = [
