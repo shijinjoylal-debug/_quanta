@@ -3,96 +3,101 @@
 
   <!-- Main Pages -->
   <url>
-    <loc>https://emertezora.xyz/</loc>
+    <loc>https://www.myquanta.online/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+   <url>
+    <loc>https://www.myquanta.online/q_m.html</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/blog.html</loc>
+    <loc>https://www.myquanta.online/blog.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/about.html</loc>
+    <loc>https://www.myquanta.online/about.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/contact.html</loc>
+    <loc>https://www.myquanta.online/contact.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/privacy.html</loc>
+    <loc>https://www.myquanta.online/privacy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/terms.html</loc>
+    <loc>https://www.myquanta.online/terms.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/search.html</loc>
+    <loc>https://www.myquanta.online/search.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <!-- Blog Articles -->
   <url>
-    <loc>https://emertezora.xyz/blog/superposition-explained.html</loc>
+    <loc>https://www.myquanta.online/blog/superposition-explained.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/blog/wave-particle-duality.html</loc>
+    <loc>https://www.myquanta.online/blog/wave-particle-duality.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/blog/quantum-entanglement.html</loc>
+    <loc>https://www.myquanta.online/blog/quantum-entanglement.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/blog/heisenberg-uncertainty.html</loc>
+    <loc>https://www.myquanta.online/blog/heisenberg-uncertainty.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/blog/quantum-computing-intro.html</loc>
+    <loc>https://www.myquanta.online/blog/quantum-computing-intro.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/blog/schrodingers-cat.html</loc>
+    <loc>https://www.myquanta.online/blog/schrodingers-cat.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Learning Pages -->
   <url>
-    <loc>https://emertezora.xyz/pages/bhome.html</loc>
+    <loc>https://www.myquanta.online/pages/bhome.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/pages/superposition.html</loc>
+    <loc>https://www.myquanta.online/pages/superposition.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/pages/waveparticleduality.html</loc>
+    <loc>https://www.myquanta.online/pages/waveparticleduality.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/pages/orbitals.html</loc>
+    <loc>https://www.myquanta.online/pages/orbitals.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://emertezora.xyz/pages/schrocat.html</loc>
+    <loc>https://www.myquanta.online/pages/schrocat.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
