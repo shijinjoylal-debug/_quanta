@@ -51,10 +51,14 @@
         /* Fixed full-viewport quantum & historical collage background */
         .bg-artwork {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
             z-index: 0;
             background-color: var(--bg-white);
-            background-image: url('../assets/images/q_m_bgimage_wide.jpeg');
+            background-image: url('../assets/images/q_m_bgimage_wide.jpeg?v=2');
             background-position: center center;
             background-size: 100% 100%;
             background-repeat: no-repeat;
@@ -63,7 +67,7 @@
 
         @media (max-aspect-ratio: 11/10) {
             .bg-artwork {
-                background-image: url('../assets/images/q_m_bgimage.jpeg');
+                background-image: url('../assets/images/q_m_bgimage.jpeg?v=2');
                 background-size: 100% 100%;
             }
         }
@@ -374,18 +378,18 @@
             position: relative;
             z-index: 2;
             min-height: 100vh;
-            padding: clamp(28px, 5vw, 68px) clamp(16px, 4vw, 32px) 84px;
+            padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 32px) clamp(180px, 26vh, 260px);
             display: flex;
             justify-content: center;
             align-items: flex-start;
         }
 
         .entry_anim {
-            width: min(100%, 760px);
+            width: min(100%, 640px);
             background: transparent;
             border: none;
             border-radius: 28px;
-            padding: clamp(24px, 5vw, 48px);
+            padding: clamp(20px, 4vw, 38px);
             box-shadow: none;
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
@@ -498,18 +502,168 @@
         .phrase3,
         .phrase4,
         .phrase5 {
-            margin: 18px 0;
-            padding: 16px 20px;
-            border-radius: 14px;
-            background: transparent;
-            border-left: 3px solid var(--cherenkov);
-            box-shadow: none;
+            position: relative;
+            width: min(84vw, 294px);
+            height: min(84vw, 294px);
+            margin: 26px auto;
+            padding: 34px 28px;
+            border-radius: 50%;
+            overflow: hidden;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
         }
 
-        .phrase3,
+        .phrase1:hover,
+        .phrase2:hover,
+        .phrase3:hover,
+        .phrase4:hover,
+        .phrase5:hover {
+            transform: scale(1.04);
+        }
+
+        /* Procedural floating mist canvas inside each globe */
+        .globe-mist-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 3D spherical glass shell & internal shadow rim */
+        .phrase1::before,
+        .phrase2::before,
+        .phrase3::before,
+        .phrase4::before,
+        .phrase5::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 24%, transparent 50%),
+                radial-gradient(circle at 50% 50%, transparent 56%, rgba(0, 0, 0, 0.72) 100%);
+            box-shadow:
+                inset 0 14px 26px rgba(255, 255, 255, 0.14),
+                inset 0 -22px 42px rgba(0, 0, 0, 0.92),
+                inset 0 0 24px rgba(0, 0, 0, 0.78);
+        }
+
+        /* Unique containment ring per globe */
+        .phrase1::after,
+        .phrase2::after,
+        .phrase3::after,
+        .phrase4::after,
+        .phrase5::after {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border-radius: 50%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Globe 1: Dormant Cherenkov Reactor */
+        .phrase1 {
+            background: radial-gradient(circle at 38% 34%, #0f2c47 0%, #061526 54%, #02060e 100%);
+            box-shadow:
+                0 20px 50px rgba(2, 12, 27, 0.56),
+                0 0 32px rgba(56, 189, 248, 0.24);
+        }
+
+        .phrase1::after {
+            border: 1px solid rgba(56, 189, 248, 0.36);
+            box-shadow: inset 0 0 16px rgba(14, 165, 233, 0.2);
+            animation: slowSpin 26s linear infinite;
+        }
+
+        /* Globe 2: Abyssal Ionized Violet Singularity */
+        .phrase2 {
+            width: min(84vw, 300px);
+            height: min(84vw, 300px);
+            background: radial-gradient(circle at 35% 32%, #29114f 0%, #120629 56%, #05020d 100%);
+            box-shadow:
+                0 20px 52px rgba(12, 4, 28, 0.6),
+                0 0 34px rgba(139, 92, 246, 0.28);
+        }
+
+        .phrase2::after {
+            border: 1.5px dashed rgba(167, 139, 250, 0.42);
+            animation: slowSpin 18s linear infinite reverse;
+        }
+
+        /* Globe 3: Critical Meltdown Crimson Core */
+        .phrase3 {
+            width: min(86vw, 312px);
+            height: min(86vw, 312px);
+            background: radial-gradient(circle at 40% 34%, #4f0b12 0%, #210306 54%, #080102 100%);
+            border-color: rgba(248, 113, 113, 0.32);
+            box-shadow:
+                0 22px 58px rgba(30, 3, 6, 0.66),
+                0 0 40px rgba(220, 38, 38, 0.36);
+        }
+
+        .phrase3::after {
+            border: 1.5px dotted rgba(248, 113, 113, 0.55);
+            box-shadow: 0 0 18px rgba(220, 38, 38, 0.32);
+            animation: hazardPulse 2.8s ease-in-out infinite, slowSpin 20s linear infinite;
+        }
+
+        /* Globe 4: Scorched Brimstone & Fallout Ash */
+        .phrase4 {
+            width: min(86vw, 322px);
+            height: min(86vw, 322px);
+            padding: 36px 30px;
+            background: radial-gradient(circle at 34% 32%, #3a2409 0%, #190f04 56%, #070402 100%);
+            box-shadow:
+                0 20px 52px rgba(18, 10, 2, 0.62),
+                0 0 34px rgba(217, 119, 6, 0.28);
+        }
+
+        .phrase4::after {
+            border: 1.5px dashed rgba(245, 158, 11, 0.42);
+            animation: slowSpin 30s linear infinite;
+        }
+
+        /* Globe 5: Nuclear Winter Spectral Eclipse */
         .phrase5 {
-            border-left-color: var(--ember);
-            background: transparent;
+            width: min(84vw, 296px);
+            height: min(84vw, 296px);
+            background: radial-gradient(circle at 50% 48%, #22232b 0%, #0b0c10 56%, #020203 100%);
+            box-shadow:
+                0 24px 62px rgba(0, 0, 0, 0.74),
+                0 0 36px rgba(153, 27, 27, 0.34);
+        }
+
+        .phrase5::after {
+            inset: 14px;
+            border: 1px solid rgba(226, 232, 240, 0.24);
+            box-shadow:
+                0 0 22px rgba(185, 28, 28, 0.28),
+                inset 0 0 22px rgba(0, 0, 0, 0.88);
+            animation: hazardPulse 4s ease-in-out infinite;
+        }
+
+        @media (min-width: 680px) {
+            .phrase1,
+            .phrase4 {
+                margin-left: 6%;
+                margin-right: auto;
+            }
+
+            .phrase2,
+            .phrase5 {
+                margin-left: auto;
+                margin-right: 6%;
+            }
         }
 
         .phrase1 p,
@@ -517,11 +671,15 @@
         .phrase3 p,
         .phrase4 p,
         .phrase5 p {
+            position: relative;
+            z-index: 3;
             margin: 0;
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.04rem;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            line-height: 1.46;
             font-weight: 500;
-            color: var(--ink-main);
+            color: #f4f1ea;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96), 0 0 6px rgba(0, 0, 0, 0.85);
         }
 
         .book {
@@ -660,6 +818,20 @@
             50% {
                 transform: scale(1.4);
                 opacity: 0.55;
+            }
+        }
+
+        @keyframes hazardPulse {
+
+            0%,
+            100% {
+                opacity: 0.65;
+                transform: scale(0.985);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.015);
             }
         }
 
@@ -1529,6 +1701,201 @@
                 }
             });
             replayBtn.addEventListener('click', resetEntry);
+
+            /* ---------------------------------------------------------
+               CONTAINMENT GLOBE INTERNAL FLOATING MIST & EMBER ENGINE
+               --------------------------------------------------------- */
+            const GLOBE_PRESETS = [
+                {
+                    selector: '.phrase1',
+                    mode: 'rise', // Cherenkov rising reactor vapor
+                    mistColors: ['rgba(56, 189, 248, 0.24)', 'rgba(14, 165, 233, 0.16)', 'rgba(148, 163, 184, 0.14)'],
+                    emberColor: 'rgba(125, 211, 252, 0.85)',
+                    coreGlow: 'rgba(56, 189, 248, 0.18)',
+                    speed: 0.55
+                },
+                {
+                    selector: '.phrase2',
+                    mode: 'swirl', // Abyssal violet vortex mist
+                    mistColors: ['rgba(139, 92, 246, 0.25)', 'rgba(99, 102, 241, 0.18)', 'rgba(196, 181, 253, 0.12)'],
+                    emberColor: 'rgba(196, 181, 253, 0.85)',
+                    coreGlow: 'rgba(139, 92, 246, 0.2)',
+                    speed: 0.72
+                },
+                {
+                    selector: '.phrase3',
+                    mode: 'boil', // Violent crimson meltdown mist
+                    mistColors: ['rgba(220, 38, 38, 0.28)', 'rgba(234, 88, 12, 0.2)', 'rgba(127, 29, 29, 0.22)'],
+                    emberColor: 'rgba(252, 165, 165, 0.92)',
+                    coreGlow: 'rgba(220, 38, 38, 0.26)',
+                    speed: 0.95
+                },
+                {
+                    selector: '.phrase4',
+                    mode: 'drift', // Heavy fallout sulfur ash & smoke
+                    mistColors: ['rgba(217, 119, 6, 0.24)', 'rgba(120, 53, 15, 0.22)', 'rgba(168, 162, 158, 0.16)'],
+                    emberColor: 'rgba(253, 186, 116, 0.85)',
+                    coreGlow: 'rgba(217, 119, 6, 0.2)',
+                    speed: 0.62
+                },
+                {
+                    selector: '.phrase5',
+                    mode: 'eclipse', // Ghostly nuclear-winter fog & dying crimson ember
+                    mistColors: ['rgba(156, 163, 175, 0.22)', 'rgba(127, 29, 29, 0.2)', 'rgba(75, 85, 99, 0.18)'],
+                    emberColor: 'rgba(248, 113, 113, 0.8)',
+                    coreGlow: 'rgba(153, 27, 27, 0.22)',
+                    speed: 0.45
+                }
+            ];
+
+            const globeInstances = [];
+
+            function setupContainmentGlobes() {
+                GLOBE_PRESETS.forEach((preset) => {
+                    const el = document.querySelector(preset.selector);
+                    if (!el) return;
+
+                    const canvas = document.createElement('canvas');
+                    canvas.className = 'globe-mist-canvas';
+                    canvas.setAttribute('aria-hidden', 'true');
+                    el.prepend(canvas);
+
+                    const ctx = canvas.getContext('2d');
+                    const puffs = Array.from({ length: 14 }, (_, idx) => ({
+                        angle: (idx / 14) * Math.PI * 2 + Math.random() * 0.5,
+                        dist: 0.12 + Math.random() * 0.52,
+                        x: Math.random(),
+                        y: Math.random(),
+                        rScale: 0.28 + Math.random() * 0.28,
+                        phase: Math.random() * Math.PI * 2,
+                        color: preset.mistColors[idx % preset.mistColors.length],
+                        driftRate: (0.4 + Math.random() * 0.8) * preset.speed
+                    }));
+
+                    const embers = Array.from({ length: 18 }, () => ({
+                        x: Math.random(),
+                        y: Math.random(),
+                        vx: (Math.random() - 0.5) * 0.0022,
+                        vy: -(0.001 + Math.random() * 0.0028) * preset.speed,
+                        r: 0.9 + Math.random() * 1.8,
+                        phase: Math.random() * Math.PI * 2
+                    }));
+
+                    const inst = { el, canvas, ctx, preset, puffs, embers, size: 320, hovered: false };
+                    el.addEventListener('mouseenter', () => { inst.hovered = true; });
+                    el.addEventListener('mouseleave', () => { inst.hovered = false; });
+                    globeInstances.push(inst);
+                });
+            }
+
+            function resizeGlobeCanvases() {
+                const globeDpr = Math.min(window.devicePixelRatio || 1, 2);
+                globeInstances.forEach((g) => {
+                    const size = Math.max(200, Math.round(g.el.offsetWidth || 316));
+                    g.size = size;
+                    g.canvas.width = Math.floor(size * globeDpr);
+                    g.canvas.height = Math.floor(size * globeDpr);
+                    g.ctx.setTransform(globeDpr, 0, 0, globeDpr, 0, 0);
+                });
+            }
+
+            setupContainmentGlobes();
+            resizeGlobeCanvases();
+            window.addEventListener('resize', resizeGlobeCanvases);
+
+            let globeTick = 0;
+            function renderContainmentGlobes() {
+                const isVisible = entryContent.classList.contains('is-revealed');
+                if (isVisible) {
+                    globeTick += prefersReducedMotion ? 0.002 : 0.018;
+
+                    globeInstances.forEach((g) => {
+                        const { ctx, size, preset, puffs, embers, hovered } = g;
+                        const cx = size / 2;
+                        const cy = size / 2;
+                        const speedBoost = hovered ? 1.55 : 1.0;
+
+                        ctx.clearRect(0, 0, size, size);
+
+                        // Subtle breathing inner hazard core
+                        const pulse = 0.78 + 0.22 * Math.sin(globeTick * 1.6 * preset.speed);
+                        const coreR = size * (hovered ? 0.46 : 0.4);
+                        const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
+                        coreGrad.addColorStop(0, preset.coreGlow);
+                        coreGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                        ctx.globalAlpha = pulse;
+                        ctx.fillStyle = coreGrad;
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Floating mist clouds inside the sphere
+                        ctx.globalCompositeOperation = 'lighter';
+                        puffs.forEach((p) => {
+                            let px, py;
+                            const t = globeTick * p.driftRate * speedBoost;
+
+                            if (preset.mode === 'swirl') {
+                                const a = p.angle + t * 0.45;
+                                const d = p.dist * (0.85 + 0.15 * Math.sin(t + p.phase));
+                                px = cx + Math.cos(a) * d * size * 0.62;
+                                py = cy + Math.sin(a) * d * size * 0.62;
+                            } else if (preset.mode === 'rise' || preset.mode === 'boil') {
+                                if (!prefersReducedMotion) {
+                                    p.y -= 0.0018 * p.driftRate * speedBoost;
+                                    if (p.y < -0.25) p.y = 1.25;
+                                }
+                                px = p.x * size + Math.sin(t + p.phase) * size * 0.12;
+                                py = p.y * size;
+                            } else {
+                                // 'drift' or 'eclipse' horizontal mist shrouds
+                                if (!prefersReducedMotion) {
+                                    p.x += 0.0014 * p.driftRate * speedBoost;
+                                    if (p.x > 1.25) p.x = -0.25;
+                                }
+                                px = p.x * size;
+                                py = p.y * size + Math.cos(t + p.phase) * size * 0.09;
+                            }
+
+                            const pr = size * p.rScale;
+                            const mGrad = ctx.createRadialGradient(px, py, 0, px, py, pr);
+                            mGrad.addColorStop(0, p.color);
+                            mGrad.addColorStop(0.6, p.color.replace(/[\d.]+\)$/, '0.05)'));
+                            mGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                            ctx.globalAlpha = hovered ? 0.95 : 0.78;
+                            ctx.fillStyle = mGrad;
+                            ctx.beginPath();
+                            ctx.arc(px, py, pr, 0, Math.PI * 2);
+                            ctx.fill();
+                        });
+
+                        // Suspended hazardous embers / radiation dust inside mist
+                        embers.forEach((e) => {
+                            if (!prefersReducedMotion) {
+                                e.x += e.vx * speedBoost;
+                                e.y += e.vy * speedBoost;
+                                if (e.y < -0.05) { e.y = 1.05; e.x = Math.random(); }
+                                if (e.x < -0.05) e.x = 1.05;
+                                if (e.x > 1.05) e.x = -0.05;
+                            }
+                            const ex = e.x * size;
+                            const ey = e.y * size;
+                            const twinkle = 0.45 + 0.55 * Math.sin(globeTick * 2.4 + e.phase);
+                            ctx.globalAlpha = twinkle * (hovered ? 0.95 : 0.7);
+                            ctx.fillStyle = preset.emberColor;
+                            ctx.beginPath();
+                            ctx.arc(ex, ey, e.r, 0, Math.PI * 2);
+                            ctx.fill();
+                        });
+
+                        ctx.globalCompositeOperation = 'source-over';
+                        ctx.globalAlpha = 1;
+                    });
+                }
+
+                requestAnimationFrame(renderContainmentGlobes);
+            }
+            renderContainmentGlobes();
         })();
     </script>
 </body>
