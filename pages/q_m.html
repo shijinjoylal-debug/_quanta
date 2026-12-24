@@ -697,6 +697,44 @@
             color: var(--amber);
         }
 
+        /* Quantum mechanics navigation button */
+        .btn {
+            display: inline-block;
+            margin: 4px 0;
+            padding: 8px 14px;
+            border: 1px solid rgba(180, 83, 9, 0.42);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--amber);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+            backdrop-filter: blur(10px);
+            transition:
+                transform 0.22s ease,
+                border-color 0.22s ease,
+                background 0.22s ease,
+                color 0.22s ease,
+                box-shadow 0.22s ease;
+        }
+
+        .btn:hover,
+        .btn:focus-visible {
+            transform: translateY(-2px);
+            border-color: var(--amber);
+            background: var(--amber);
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgba(180, 83, 9, 0.22);
+            outline: none;
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
         /* Subtle Replay Control */
         .replay-btn {
             position: fixed;
@@ -1031,11 +1069,10 @@
                 <p> IV: A full-scale nuclear winter could last 10 years and trigger a global famine that kills over 5
                     billion people. During this period, smoke and nitrogen oxides would destroy up to 75% of the ozone
                     layer—exposing survivors to extreme UV radiation once the soot clears and risking the collapse of
-                    civilization.</p>
+                    civilization. <a href="q_m2.html" class="btn">Positives Of Quantum mechanics</a></p>
             </div>
         </div>
     </main>
-
     <button class="replay-btn" id="replayEntryBtn" type="button" title="Replay Big Bang Entry">
         &#x21bb; Replay Ignition
     </button>

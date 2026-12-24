@@ -6,13 +6,262 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Quantm Mechanics</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-white: #ffffff;
+            --bg-soft: #f7f9fc;
+            --ink-main: #111827;
+            --ink-body: #2c3545;
+            --ink-muted: #5a6578;
+            --cherenkov: #2563eb;
+            --amber: #b45309;
+            --ember: #9a3412;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg-white);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding-bottom: clamp(48px, 8vw, 96px);
+            background-color: var(--bg-white);
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.06) 0%, transparent 42%),
+                radial-gradient(circle at 88% 35%, rgba(217, 119, 6, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(154, 52, 18, 0.04) 0%, transparent 44%);
+            color: var(--ink-main);
+            font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Top intro content outside .main-section */
+        body>h1,
+        body>h2,
+        body>h3,
+        body>h4,
+        body>p,
+        body>ul,
+        body>ol {
+            width: calc(100% - clamp(32px, 4vw, 64px));
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        body>h1:first-child {
+            margin-top: clamp(24px, 3vw, 40px);
+        }
+
+        /* =========================================================
+               SEPARATE .main-section CARDS (INDIVIDUAL BACKGROUNDS)
+               ========================================================= */
+        .main-section {
+            position: relative;
+            width: calc(100% - clamp(16px, 2vw, 32px));
+            margin: 22px auto;
+            padding: clamp(20px, 2.5vw, 32px) clamp(16px, 2.2vw, 32px);
+            border-radius: 20px;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            background-color: var(--bg-soft);
+            background-position: center top;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            box-shadow:
+                0 20px 54px rgba(15, 23, 42, 0.08),
+                0 0 36px rgba(37, 99, 235, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* Soft translucent readability veil over each section's background image */
+        .main-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient(160deg,
+                    rgba(255, 255, 255, 0.72) 0%,
+                    rgba(247, 249, 252, 0.64) 50%,
+                    rgba(255, 255, 255, 0.75) 100%);
+        }
+
+        /* Subtle quantum gradient rim matching q_m.html */
+        .main-section::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 1.5px;
+            background: linear-gradient(130deg,
+                    rgba(217, 119, 6, 0.38),
+                    rgba(37, 99, 235, 0.32),
+                    rgba(100, 116, 139, 0.2),
+                    rgba(217, 119, 6, 0.38));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .main-section>* {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .main-section>h2:first-child {
+            margin-top: 0;
+        }
+
+        /* Add individual background images for each .main-section below
+               (or pass style="background-image: url('...')" directly on each div) */
+        .main-section:nth-of-type(1) {
+            background-image: url('../assets/images/evolutionofnuclearenergy_bgimg.jpeg');
+            background-size: contain;
+        }
+
+        .main-section:nth-of-type(2) {
+            background-image: url('../assets/images/nuclearenergyvsclimatechange_bgimg.jpeg');
+            background-size: contain;
+            background-position: center top;
+            background-color: #eef5fc;
+        }
+
+        .main-section:nth-of-type(3) {
+            background-image: url('../assets/images/reasonstousenuclearenergy_bgimg.jpeg');
+        }
+
+        /* =========================================================
+               TYPOGRAPHY & CONTENT ELEMENTS (q_m.html THEME)
+               ========================================================= */
+        h1 {
+            margin: 0 0 16px;
+            font-size: clamp(2.1rem, 5vw, 3.35rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #9a3412 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            margin: 34px 0 16px;
+            font-size: clamp(1.45rem, 3vw, 1.95rem);
+            font-weight: 700;
+            color: var(--ink-main);
+            letter-spacing: -0.01em;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+        }
+
+        h3 {
+            margin: 26px 0 10px;
+            font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        h4 {
+            margin: 0 100px 16px !important;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(0.96rem, 1.8vw, 1.12rem);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: var(--amber);
+        }
+
+        p {
+            margin: 0 100px 16px !important;
+            font-size: 1.06rem;
+            line-height: 1.78;
+            color: var(--ink-body);
+            font-weight: 600;
+            text-shadow: 0 1px 10px rgba(255, 255, 255, 0.92);
+        }
+
+        ul,
+        ol {
+            margin: 0 0 18px;
+            padding-left: 1.5rem;
+            color: var(--ink-body);
+            font-size: 1.04rem;
+            line-height: 1.75;
+        }
+
+        li {
+            margin: 0 100px 16px !important;
+            text-shadow: 0 1px 10px rgba(255, 255, 255, 0.92);
+            font-weight: 600;
+        }
+
+        li>ul,
+        li>ol {
+            margin-top: 8px;
+            margin-bottom: 10px;
+        }
+
+        ul li::marker {
+            color: var(--cherenkov);
+        }
+
+        ol li::marker {
+            color: var(--amber);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        .dgrm {
+            margin: 28px auto;
+            text-align: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
         img {
             display: block;
-            margin: 50px auto;
-            max-width: 50%;
-            max-height: 50%;
-            border: 2px solid #ccc;
-            border-radius: 8px;
+            margin: 14px auto 0;
+            max-width: min(100%, 540px);
+            height: auto;
+            border: 1px solid rgba(15, 23, 42, 0.14);
+            border-radius: 16px;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+        }
+
+        .quotes {
+            margin: 28px auto 8px;
+            padding: clamp(20px, 3.5vw, 28px) clamp(22px, 4vw, 32px);
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(217, 119, 6, 0.06));
+            border: 1px solid rgba(180, 83, 9, 0.25);
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+        }
+
+        .quotes p {
+            margin: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.02rem, 2.2vw, 1.18rem);
+            font-weight: 600;
+            color: var(--ink-main);
+            text-align: center;
         }
     </style>
 </head>
@@ -140,7 +389,7 @@
             water. Ordinary water acts as both coolant and moderator to slow neutrons down, producing steam (either
             directly in a boiling water reactor or via a heat exchanger in a pressurized water reactor) to drive
             turbines.</p>
-        <div class="dgrm"><img src="../assets/images/LWRdgrm.jpeg"></div>
+        <div class="dgrm"><img src="../assets/images/LWRdgrm2.jpeg"></div>
         <p>The light water reactor became prevalent because of its simplicity and low cost. However, it is neither the
             safest, the most efficient, nor the most technically elegant nuclear reactor design.</p>
         <h4>The renewed nuclear hype lasted barely a decade.</h4>
@@ -307,24 +556,5 @@
         </ol>
     </div>
 </body>
-
-
-</html>) can adjust their
-power output to balance swings in wind and solar generation. Pairing them can lower overall grid
-costs by reducing the need to overbuild batteries and backup transmission lines.</p>
-</li>
-</ol>
-</div>
-</body>
-
-
-</html>) can adjust their
-power output to balance swings in wind and solar generation. Pairing them can lower overall grid
-costs by reducing the need to overbuild batteries and backup transmission lines.</p>
-</li>
-</ol>
-</div>
-</body>
-
 
 </html>
