@@ -345,12 +345,52 @@
       .extra-section {
         grid-template-columns: 1fr;
         gap: 20px;
+        padding-right: 14px;
+        padding-left: 14px;
+      }
+
+      #singularity-spa-root {
+        width: 100%;
+        min-width: 0;
+        overflow-x: clip;
+      }
+
+      .singularity-portal-wrap {
+        width: 100%;
+        min-width: 0;
+        padding: 8px;
+      }
+
+      .singularity-portal {
+        width: min(100%, 356px);
+        height: auto;
+        aspect-ratio: 1;
       }
 
       .logo-container .btn {
         margin-left: 6px !important;
         margin-right: 6px;
         margin-top: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .slogan {
+        letter-spacing: 0.12em;
+      }
+
+      .info-card h2 {
+        align-items: flex-start;
+      }
+
+      .popup {
+        padding: 12px;
+      }
+
+      .popup-content {
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        padding: 24px 20px;
       }
     }
 
@@ -369,6 +409,8 @@
       justify-content: center;
       padding: 20px;
       z-index: 1000;
+      max-height: 100vh;
+      max-height: 100dvh;
     }
 
     .popup-content {
@@ -382,6 +424,9 @@
         0 0 40px rgba(37, 99, 235, 0.1);
       text-align: center;
       width: min(92vw, 360px);
+      max-height: calc(100vh - 40px);
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
       color: var(--ink-main);
     }
 

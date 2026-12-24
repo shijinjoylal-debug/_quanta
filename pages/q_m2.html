@@ -60,6 +60,11 @@
             margin-top: clamp(24px, 3vw, 40px);
         }
 
+        body>h4,
+        body>p {
+            width: auto;
+        }
+
         /* =========================================================
                SEPARATE .main-section CARDS (INDIVIDUAL BACKGROUNDS)
                ========================================================= */
@@ -262,6 +267,23 @@
             font-weight: 600;
             color: var(--ink-main);
             text-align: center;
+        }
+
+        @media (max-width: 680px) {
+            h4 {
+                margin-right: 0 !important;
+                margin-left: 0 !important;
+            }
+
+            p,
+            li {
+                margin-right: 0 !important;
+                margin-left: 0 !important;
+            }
+
+            .main-section {
+                background-attachment: scroll;
+            }
         }
     </style>
 </head>

@@ -873,14 +873,26 @@
         const doc = new DOMParser().parseFromString(text, 'text/html');
         const entry = doc.querySelector('#entryContent');
         if (!entry) throw new Error('Missing #entryContent');
-        // Rewrite relative ../assets paths to root assets paths
+        // Rewrite paths relative to pages/q_m.html so they work from root index.html
+        const resolveFromPages = (raw) => {
+          if (!raw) return raw;
+          const trimmed = raw.trim();
+          if (
+            trimmed.startsWith('#') ||
+            trimmed.startsWith('/') ||
+            /^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(trimmed) ||
+            /^(?:mailto|tel|javascript|data):/i.test(trimmed)
+          ) {
+            return trimmed;
+          }
+          if (trimmed.startsWith('../')) return trimmed.slice(3);
+          return 'pages/' + trimmed.replace(/^\.\//, '');
+        };
         entry.querySelectorAll('[src]').forEach((el) => {
-          const src = el.getAttribute('src');
-          if (src && src.startsWith('../')) el.setAttribute('src', src.slice(3));
+          el.setAttribute('src', resolveFromPages(el.getAttribute('src')));
         });
         entry.querySelectorAll('[href]').forEach((el) => {
-          const href = el.getAttribute('href');
-          if (href && href.startsWith('../')) el.setAttribute('href', href.slice(3));
+          el.setAttribute('href', resolveFromPages(el.getAttribute('href')));
         });
         return { html: entry.innerHTML, iframe: false };
       } catch (err) {

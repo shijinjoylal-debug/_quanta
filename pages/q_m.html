@@ -493,7 +493,7 @@
             font-size: 1.06rem;
             line-height: 1.78;
             color: var(--ink-body);
-            font-weight: 400;
+            font-weight: 600;
             text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9);
         }
 
@@ -667,6 +667,10 @@
             }
         }
 
+        p {
+            font-weight: 600;
+        }
+
         .phrase1 p,
         .phrase2 p,
         .phrase3 p,
@@ -678,7 +682,7 @@
             font-family: 'Space Grotesk', sans-serif;
             font-size: clamp(0.8rem, 2vw, 0.9rem);
             line-height: 1.46;
-            font-weight: 500;
+            font-weight: 600;
             color: #f4f1ea;
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96), 0 0 6px rgba(0, 0, 0, 0.85);
         }
@@ -771,6 +775,54 @@
             opacity: 1;
             border-color: var(--amber);
             box-shadow: 0 8px 24px rgba(180, 83, 9, 0.16);
+        }
+
+        @media (max-width: 679px) {
+            .entry-stage {
+                padding: 12px;
+                overflow-y: auto;
+            }
+
+            .entry-card {
+                width: min(86vw, 356px);
+                height: auto;
+                aspect-ratio: 1;
+                padding: clamp(18px, 6vw, 26px);
+            }
+
+            .page-shell {
+                padding-right: 8px;
+                padding-left: 8px;
+                padding-bottom: clamp(96px, 16vh, 180px);
+            }
+
+            .entry_anim {
+                padding: clamp(14px, 4vw, 24px);
+            }
+
+            .entry_anim p,
+            .entry_anim h4,
+            .entry_anim li {
+                margin-right: 0 !important;
+                margin-left: 0 !important;
+            }
+
+            .phrase1,
+            .phrase2,
+            .phrase3,
+            .phrase4,
+            .phrase5 {
+                width: min(100%, 322px);
+                height: auto;
+                aspect-ratio: 1;
+                margin: 24px auto;
+                padding: clamp(18px, 6vw, 30px);
+            }
+
+            .replay-btn {
+                right: 12px;
+                bottom: 12px;
+            }
         }
 
         /* Keyframes */
