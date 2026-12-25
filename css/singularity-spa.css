@@ -444,7 +444,7 @@ body.spa-qm-active #singularity-spa-root {
   font-size: 1.06rem;
   line-height: 1.78;
   color: var(--ink-body);
-  font-weight: 400;
+  font-weight: 600;
   text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9);
 }
 
