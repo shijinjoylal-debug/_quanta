@@ -273,7 +273,54 @@
             text-align: center;
         }
 
+        .back-home {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 100;
+            display: inline-flex;
+            align-items: center;
+            min-height: 40px;
+            padding: 8px 14px;
+            border: 1px solid rgba(180, 83, 9, 0.42);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--amber);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+            backdrop-filter: blur(10px);
+            transition:
+                transform 0.22s ease,
+                border-color 0.22s ease,
+                background 0.22s ease,
+                color 0.22s ease,
+                box-shadow 0.22s ease;
+        }
+
+        .back-home:hover,
+        .back-home:focus-visible {
+            transform: translateY(-2px);
+            border-color: var(--amber);
+            background: var(--amber);
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgba(180, 83, 9, 0.22);
+            outline: none;
+        }
+
+        .back-home:active {
+            transform: translateY(0);
+        }
+
         @media (max-width: 680px) {
+            .back-home {
+                right: 12px;
+                bottom: 12px;
+            }
+
             h4 {
                 margin-right: 0 !important;
                 margin-left: 0 !important;
@@ -581,6 +628,7 @@
             </li>
         </ol>
     </div>
+        <a href="../index.html" class="back-home" aria-label="Back to home">&larr; Back to Home</a>
 </body>
 
 </html>
