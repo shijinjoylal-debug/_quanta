@@ -4,4 +4,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.myquanta.online/sitemap.xml
+Sitemap: https://myquanta.online/sitemap.xml

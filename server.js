@@ -113,6 +113,15 @@ app.get('/sitemap.xml', (req, res) => {
   return res.status(404).send('Sitemap not found');
 });
 
+app.get('/robots.txt', (req, res) => {
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  const robotsPath = path.join(__dirname, 'robots.txt');
+  if (fs.existsSync(robotsPath)) {
+    return res.sendFile(robotsPath);
+  }
+  return res.status(404).send('robots.txt not found');
+});
+
 app.use(express.static(path.join(__dirname)));
 app.use('/pages', express.static(path.join(__dirname, 'pages')));
 app.use('/css', express.static(path.join(__dirname, 'css')));
