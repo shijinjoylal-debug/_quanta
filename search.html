@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Search - EmerTezora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
     <link rel="stylesheet" href="css/search.css">
 
     <!-- Scripts -->
@@ -70,11 +75,9 @@
         <div class="search-container"
             style="margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px;">
             <p style="font-size: 0.9rem; opacity: 0.8;">Need general information? Ask Gemini directly:</p>
-            <div style="display: flex; gap: 10px; justify-content: center; width: 100%;">
-                <button id="askGeminiAiBtn" class="ingest-btn"
-                    style="position: static; background: #9b59b6; box-shadow: 0 0 10px #9b59b6; opacity: 1;">Ask Gemini General</button>
-                <button id="clearChatBtn" class="ingest-btn"
-                    style="position: static; background: #e74c3c; box-shadow: 0 0 10px #e74c3c; opacity: 1; display: none;">Clear Chat</button>
+            <div class="ai-action-row">
+                <button id="askGeminiAiBtn" class="ingest-btn ai-gemini-btn">Ask Gemini General</button>
+                <button id="clearChatBtn" class="ingest-btn ai-clear-btn" style="display: none;">Clear Chat</button>
             </div>
         </div>
     </div>
