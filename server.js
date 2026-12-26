@@ -104,6 +104,15 @@ app.get(/^\/sw.*\.js$/, (req, res, next) => {
   next();
 });
 
+app.get('/sitemap.xml', (req, res) => {
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  const sitemapPath = path.join(__dirname, 'sitemap.xml');
+  if (fs.existsSync(sitemapPath)) {
+    return res.sendFile(sitemapPath);
+  }
+  return res.status(404).send('Sitemap not found');
+});
+
 app.use(express.static(path.join(__dirname)));
 app.use('/pages', express.static(path.join(__dirname, 'pages')));
 app.use('/css', express.static(path.join(__dirname, 'css')));
